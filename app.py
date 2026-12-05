@@ -199,15 +199,18 @@ else:
 
             st.markdown("---")
             tahmin = st.radio("Bu el görseline dayanarak tahmininiz nedir?", ["Kadın", "Erkek"], index=None, key=f"tahmin_{index}")
-            eminlik = st.select_slider(
+            
+            # Eminlik derecesi radyo butonuna dönüştürüldü
+            eminlik = st.radio(
                 "Tahmininizden ne kadar eminsiniz?",
                 options=["1 — Hiç emin değilim", "2 — Biraz eminim", "3 — Orta düzeyde eminim", "4 — Büyük ölçüde eminim", "5 — Tamamen eminim"],
+                index=None,
                 key=f"eminlik_{index}"
             )
 
             if st.button("Sonraki Görsel"):
-                if tahmin is None:
-                    st.warning("Lütfen ilerlemeden önce bir tahmin seçiniz.")
+                if tahmin is None or eminlik is None:
+                    st.warning("Lütfen ilerlemeden önce tahmininizi ve eminlik derecesini seçiniz.")
                 else:
                     gecen_sure = time.time() - st.session_state.gorsel_baslangic_zamani
                     
@@ -215,7 +218,7 @@ else:
                         "Katilimci_ID": st.session_state.katilimci["ID"],
                         "Cinsiyet": st.session_state.katilimci["Cinsiyet"],
                         "Yas": st.session_state.katilimci["Yas"],
-                        "Egitim": st.session_state.katilimci["Egitim"],
+                        "Eğitim": st.session_state.katilimci["Eğitim"],
                         "Meslek": st.session_state.katilimci["Meslek"],
                         "Deneyim": st.session_state.katilimci["Deneyim"],
                         "Anatomi_Egitimi": st.session_state.katilimci["Anatomi_Egitimi"],
