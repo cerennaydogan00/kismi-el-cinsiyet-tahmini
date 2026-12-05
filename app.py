@@ -95,7 +95,7 @@ else:
             st.rerun()
 
     # ------------------------------------------
-    # ADIM B: DEMOGRAFİK BİLGİLER (TÜM ŞIKLAR BOŞ GELİR)
+    # ADIM B: DEMOGRAFİK BİLGİLER (ORİJİNAL SEÇENEK VE ALANLAR)
     # ------------------------------------------
     elif st.session_state.adim == "giris":
         st.title("Kısmi El Görüntülerinden Cinsiyet Tahmini")
@@ -103,20 +103,20 @@ else:
         st.write("Lütfen aşağıdaki bilgileri eksiksiz doldurunuz.")
 
         with st.form("demografik_form"):
-            cinsiyet = st.radio("Cinsiyetiniz nedir?", ["Kadın", "Erkek", "Belirtmek istemiyorum"], index=None)
-            yas = st.radio("Yaş aralığınız nedir?", ["18-20", "21-25", "26-30", "31-40", "41+"], index=None)
-            egitim = st.radio("Eğitim düzeyiniz nedir?", ["Lise", "Lisans", "Yüksek Lisans", "Doktora"], index=None)
+            cinsiyet = st.selectbox("Cinsiyetiniz nedir?", ["Seçiniz...", "Kadın", "Erkek", "Belirtmek istemiyorum"])
+            yas = st.selectbox("Yaş aralığınız nedir?", ["Seçiniz...", "18-20", "21-25", "26-30", "31-40", "41+"])
+            egitim = st.selectbox("Eğitim düzeyiniz nedir?", ["Seçiniz...", "Lise", "Lisans", "Yüksek Lisans", "Doktora"])
             meslek = st.text_input("Mesleğiniz / Bölümünüz nedir?")
-            deneyim = st.radio("Antropoloji / İnsan Bilimleri alanında deneyiminiz var mı?", 
-                                ["Hayır, bilgim / deneyimim yok", "Temel düzeyde ilgim var", "Akademik / Profesyonel düzeyde eğitim aldım"], index=None)
-            anatomi_egitimi = st.radio("Daha önce insan osteolojisi veya anatomi eğitimi aldınız mı?", ["Evet", "Hayır"], index=None)
-            adli_antropoloji = st.radio("Adli antropoloji alanına aşina mısınız?", ["Evet", "Hayır, bilgim / deneyimim yok"], index=None)
+            deneyim = st.selectbox("Antropoloji / İnsan Bilimleri alanında deneyiminiz var mı?", 
+                                    ["Seçiniz...", "Hayır, bilgim / deneyimim yok", "Temel düzeyde ilgim var", "Akademik / Profesyonel düzeyde eğitim aldım"])
+            anatomi_egitimi = st.radio("Daha önce insan osteolojisi veya anatomi eğitimi aldınız mı?", ["Evet", "Hayır"])
+            adli_antropoloji = st.radio("Adli antropoloji alanına aşina mısınız?", ["Evet", "Hayır"])
 
             submit_button = st.form_submit_button("Teste Başla")
 
         if submit_button:
-            if None in [cinsiyet, yas, egitim, deneyim, anatomi_egitimi, adli_antropoloji] or not meslek.strip():
-                st.warning("Lütfen tüm soruları yanıtlayınız ve meslek/bölüm alanını doldurunuz.")
+            if cinsiyet == "Seçiniz..." or yas == "Seçiniz..." or egitim == "Seçiniz..." or deneyim == "Seçiniz..." or not meslek.strip():
+                st.warning("Lütfen zorunlu alanları eksiksiz seçiniz ve meslek/bölüm kısmını doldurunuz.")
             else:
                 katilimci_id = random.randint(1000, 9999)
                 st.session_state.katilimci = {
@@ -155,7 +155,7 @@ else:
                 st.error(f"Görsel bulunamadı: {aktif_gorsel_adi}")
 
             st.markdown("---")
-            tahmin = st.radio("Bu el görseline dayanarak tahmininiz nedir?", ["Kadın", "Erkek"], index=None, key=f"tahmin_{index}")
+            tahmin = st.radio("Bu el görseline dayanarak tahmininiz nedir?", ["Kadın", "Erkek"], key=f"tahmin_{index}")
             eminlik = st.select_slider(
                 "Tahmininizden ne kadar eminsiniz?",
                 options=["1 — Hiç emin değilim", "2 — Biraz eminim", "3 — Orta düzeyde eminim", "4 — Büyük ölçüde eminim", "5 — Tamamen eminim"],
@@ -163,29 +163,26 @@ else:
             )
 
             if st.button("Sonraki Görsel"):
-                if tahmin is None:
-                    st.warning("Lütfen ilerlemeden önce bir tahmin seçiniz.")
-                else:
-                    gecen_sure = time.time() - st.session_state.gorsel_baslangic_zamani
-                    
-                    st.session_state.sonuclar.append({
-                        "Katilimci_ID": st.session_state.katilimci["ID"],
-                        "Cinsiyet": st.session_state.katilimci["Cinsiyet"],
-                        "Yas": st.session_state.katilimci["Yas"],
-                        "Egitim": st.session_state.katilimci["Egitim"],
-                        "Meslek": st.session_state.katilimci["Meslek"],
-                        "Deneyim": st.session_state.katilimci["Deneyim"],
-                        "Anatomi_Egitimi": st.session_state.katilimci["Anatomi_Egitimi"],
-                        "Adli_Antropoloji": st.session_state.katilimci["Adli_Antropoloji"],
-                        "Dosya_Adi": aktif_gorsel_adi,
-                        "Tahmin": tahmin,
-                        "Eminlik_Derecesi": eminlik,
-                        "Tepki_Suresi_Saniye": round(gecen_sure, 3)
-                    })
+                gecen_sure = time.time() - st.session_state.gorsel_baslangic_zamani
+                
+                st.session_state.sonuclar.append({
+                    "Katilimci_ID": st.session_state.katilimci["ID"],
+                    "Cinsiyet": st.session_state.katilimci["Cinsiyet"],
+                    "Yas": st.session_state.katilimci["Yas"],
+                    "Egitim": st.session_state.katilimci["Egitim"],
+                    "Meslek": st.session_state.katilimci["Meslek"],
+                    "Deneyim": st.session_state.katilimci["Deneyim"],
+                    "Anatomi_Egitimi": st.session_state.katilimci["Anatomi_Egitimi"],
+                    "Adli_Antropoloji": st.session_state.katilimci["Adli_Antropoloji"],
+                    "Dosya_Adi": aktif_gorsel_adi,
+                    "Tahmin": tahmin,
+                    "Eminlik_Derecesi": eminlik,
+                    "Tepki_Suresi_Saniye": round(gecen_sure, 3)
+                })
 
-                    st.session_state.gorsel_index += 1
-                    st.session_state.gorsel_baslangic_zamani = time.time()
-                    st.rerun()
+                st.session_state.gorsel_index += 1
+                st.session_state.gorsel_baslangic_zamani = time.time()
+                st.rerun()
         else:
             st.session_state.adim = "tamamlandi"
             st.rerun()
