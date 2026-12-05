@@ -37,7 +37,7 @@ if yonetici_modu:
     
     yonetici_sifresi = st.text_input("Yönetici Şifresini Giriniz", type="password")
     
-    if yonetici_sifresi == "NS2027": # Şifren burası
+    if yonetici_sifresi == "NS2027":
         st.success("Giriş başarılı! Toplanan veriler aşağıdadır:")
         
         dosya_adi = "tum_veriler.csv"
@@ -59,7 +59,7 @@ if yonetici_modu:
         st.error("Hatalı şifre!")
 
 # ==========================================
-# NORMAL KATILIMCI AKIŞI
+# NORMAL KATILIMCI AKIŞI (ORİJİNAL FORM YAPISI)
 # ==========================================
 else:
     if "adim" not in st.session_state:
