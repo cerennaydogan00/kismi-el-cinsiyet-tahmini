@@ -82,8 +82,7 @@ else:
         st.markdown("### 📋 Gönüllü Katılım ve Onam Formu")
         
         st.markdown("""
-        Bu araştırma, Ankara Üniversitesi Sosyal Bilimler Enstitüsü Paleoantropoloji yüksek lisans programı kapsamında yürütülmektedir. 
-        Araştırmanın amacı, insan gözlemcilerin kısmi el fotoğraflarından yürüttükleri cinsiyet tahmin doğruluğunu makine öğrenmesi modelleriyle karşılaştırmaktır.
+      Bu çalışmanın amacı, kısmi el görüntülerinden biyolojik cinsiyet tahminini değerlendirmek; insan gözlemciler ve makine öğrenmesi modellerinin performanslarını karşılaştırarak adli antropolojik kimliklendirme süreçlerindeki potansiyelini ortaya koymaktır.
         
         * **Katılım Tamamen Gönüllüdür:** Çalışmaya katılımda bulunmak tamamen sizin iradenize bağlıdır. İstediğiniz an herhangi bir gerekçe göstermeksizin çalışmadan çekilebilirsiniz.
         * **Gizlilik ve Veri Güvenliği:** Toplanan veriler yalnızca akademik analizler için kullanılacak, kimlik bilgileriniz kesinlikle gizli tutulacaktır.
