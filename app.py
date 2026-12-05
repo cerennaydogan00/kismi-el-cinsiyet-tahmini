@@ -37,7 +37,7 @@ if yonetici_modu:
     
     yonetici_sifresi = st.text_input("Yönetici Şifresini Giriniz", type="password")
     
-    if yonetici_sifresi == "paleo2027": # Şifren burası
+    if yonetici_sifresi == "NS2027": # Şifren burası
         st.success("Giriş başarılı! Toplanan veriler aşağıdadır:")
         
         dosya_adi = "tum_veriler.csv"
