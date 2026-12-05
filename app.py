@@ -13,7 +13,7 @@ CONFIG = {
 }
 
 # Sayfa Yapılandırması
-st.set_page_config(page_title="Cinsiyet Tahmini Deneyi", page_icon="🦴", layout="centered")
+st.set_page_config(page_title="Kısmi El Görüntülerinden Cinsiyet Tahmini", page_icon="🦴", layout="centered")
 
 # Oturum Durumu (State) Yönetimi
 if "adim" not in st.session_state:
@@ -243,15 +243,37 @@ elif st.session_state.adim == "deney":
 elif st.session_state.adim == "tamamlandi":
     st.balloons()
     st.title("Deney Tamamlandı 🎉")
-    st.success("Katılımınız için çok teşekkür ederiz! Tüm verileriniz tepki süreleriyle birlikte kaydedilmiştir.")
+    st.success("Katılımınız için çok teşekkür ederiz! Tüm verileriniz güvenle kaydedilmiştir.")
     
-    df_sonuclar = pd.DataFrame(st.session_state.sonuclar)
-    st.dataframe(df_sonuclar)
-    
-    csv_verisi = df_sonuclar.to_csv(index=False).encode('utf-8')
-    st.download_button(
-        label="Verileri SPSS / Analiz İçin CSV Olarak İndir",
-        data=csv_verisi,
-        file_name=f"cinsiyet_deneyi_veri_{st.session_state.katilimci['ID']}.csv",
-        mime="text/csv",
-    )
+    # Katılımcının verilerini arka planda ortak sunucu dosyasına (tum_veriler.csv) kaydet
+    if st.session_state.sonuclar:
+        df_sonuclar = pd.DataFrame(st.session_state.sonuclar)
+        import os
+        dosya_adi = "tum_veriler.csv"
+        dosya_varmi = os.path.exists(dosya_adi)
+        df_sonuclar.to_csv(dosya_adi, mode='a', index=False, header=not dosya_varmi, encoding='utf-8')
+        st.session_state.sonuclar = [] # Mükerrer kaydı önlemek için temizle
+
+# --- GİZLİ YÖNETİCİ PANELİ (Sadece sol menüden şifreyle açılır) ---
+st.sidebar.markdown("---")
+st.sidebar.subheader("🔒 Araştırmacı Girişi")
+yonetici_sifresi = st.sidebar.text_input("Yönetici Şifresi", type="password")
+
+if yonetici_sifresi == "NS2027":
+    st.sidebar.success("Giriş başarılı!")
+    st.subheader("📊 Yönetici Veri Paneli")
+    import os
+    if os.path.exists("tum_veriler.csv"):
+        tum_df = pd.read_csv("tum_veriler.csv")
+        st.write(f"Toplam Toplanan Veri Satırı: {len(tum_df)}")
+        st.dataframe(tum_df)
+        
+        csv_verisi = tum_df.to_csv(index=False).encode('utf-8')
+        st.download_button(
+            label="📥 Tüm Verileri SPSS İçin İndir (Ana CSV)",
+            data=csv_verisi,
+            file_name="tum_katilimcilar_spss_analiz.csv",
+            mime="text/csv",
+        )
+    else:
+        st.info("Henüz kayıtlı veri bulunmuyor.")
