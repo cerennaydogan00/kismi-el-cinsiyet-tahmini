@@ -95,76 +95,81 @@ else:
             st.rerun()
 
     # ------------------------------------------
-    # ADIM B: DEMOGRAFİK BİLGİLER (ORİJİNAL SEÇENEK VE ALANLAR)
+    # ADIM B: DEMOGRAFİK BİLGİLER
     # ------------------------------------------
     elif st.session_state.adim == "giris":
         st.title("Kısmi El Görüntülerinden Cinsiyet Tahmini")
         st.markdown("### Katılımcı ve Demografik Bilgiler Formu")
         st.write("Lütfen aşağıdaki bilgileri eksiksiz doldurunuz.")
 
-       with st.form(key="detayli_demografi_formu"):
-              cinsiyet = st.radio("Cinsiyetiniz nedir?", ["Kadın", "Erkek"], index=None)
-        
-        yas_araligi = st.radio(
-            "Yaş aralığınız nedir?",
-            ["18-20", "21-25", "26-30", "31-35", "36-40", "41-45", "46-50", "51-55", "56-60", "61-70", "71+"],
-            index=None
-        )
-        
-        egitim = st.radio(
-            "Eğitim Düzeyi:",
-            ["Lise", "Lisans", "Yüksek Lisans", "Doktora / Uzmanlık"],
-            index=None
-        )
-        
-        meslek = st.radio(
-            "Mesleğiniz:",
-            [
-                "Öğrenci", "Memur / Kamu Çalışanı", "Sağlık Çalışanı / Sağlık Personeli",
-                "Eğitimci / Akademisyen / Öğretmen", "Kolluk Kuvveti / Güvenlik Personeli",
-                "Güzellik Uzmanı / Sektör Çalışanı", "Serbest Meslek / Esnaf",
-                "Ev Hanımı", "Çalışmıyor / İş Ararıyor", "Diğer"
-            ],
-            index=None
-        )
-        meslek_diger = st.text_input("Eğer mesleğiniz 'Diğer' ise belirtiniz (İsteğe bağlı):")
-        
-        deneyim = st.radio(
-            "Mesleğinizdeki çalışma / deneyim süreniz nedir?",
-            ["Çalışmıyor / Öğrenci", "1 yıldan az", "1-5 yıl", "6-10 yıl", "11-15 yıl", "16 yıl ve üzeri"],
-            index=None
-        )
-        
-        anatomi = st.radio(
-            "Daha önce herhangi bir düzeyde anatomi eğitimi aldınız mı?",
-            [
-                "Hayır, anatomi eğitimi almadım",
-                "Evet, lisans düzeyinde anatomi dersi aldım",
-                "Evet, lisansüstü veya ileri düzeyde anatomi eğitimi aldım"
-            ],
-            index=None
-        )
-        
-        adli_antropoloji = st.radio(
-            "Adli antropoloji veya iskelet/vücut parçalarından biyolojik kimliklendirme konusunda deneyiminiz var mı?",
-            [
-                "Hayır, bilgim / deneyimim yok",
-                "Yalnızca teorik düzeyde bilgim var",
-                "Uygulamalı / akademik deneyimim var"
-            ],
-            index=None
-        )
-                st.warning("Lütfen zorunlu alanları eksiksiz seçiniz ve meslek/bölüm kısmını doldurunuz.")
+        with st.form(key="detayli_demografi_formu"):
+            cinsiyet = st.radio("Cinsiyetiniz nedir?", ["Kadın", "Erkek"], index=None)
+            
+            yas_araligi = st.radio(
+                "Yaş aralığınız nedir?",
+                ["18-20", "21-25", "26-30", "31-35", "36-40", "41-45", "46-50", "51-55", "56-60", "61-70", "71+"],
+                index=None
+            )
+            
+            egitim = st.radio(
+                "Eğitim Düzeyi:",
+                ["Lise", "Lisans", "Yüksek Lisans", "Doktora / Uzmanlık"],
+                index=None
+            )
+            
+            meslek = st.radio(
+                "Mesleğiniz:",
+                [
+                    "Öğrenci", "Memur / Kamu Çalışanı", "Sağlık Çalışanı / Sağlık Personeli",
+                    "Eğitimci / Akademisyen / Öğretmen", "Kolluk Kuvveti / Güvenlik Personeli",
+                    "Güzellik Uzmanı / Sektör Çalışanı", "Serbest Meslek / Esnaf",
+                    "Ev Hanımı", "Çalışmıyor / İş Ararıyor", "Diğer"
+                ],
+                index=None
+            )
+            meslek_diger = st.text_input("Eğer mesleğiniz 'Diğer' ise belirtiniz (İsteğe bağlı):")
+            
+            deneyim = st.radio(
+                "Mesleğinizdeki çalışma / deneyim süreniz nedir?",
+                ["Çalışmıyor / Öğrenci", "1 yıldan az", "1-5 yıl", "6-10 yıl", "11-15 yıl", "16 yıl ve üzeri"],
+                index=None
+            )
+            
+            anatomi = st.radio(
+                "Daha önce herhangi bir düzeyde anatomi eğitimi aldınız mı?",
+                [
+                    "Hayır, anatomi eğitimi almadım",
+                    "Evet, lisans düzeyinde anatomi dersi aldım",
+                    "Evet, lisansüstü veya ileri düzeyde anatomi eğitimi aldım"
+                ],
+                index=None
+            )
+            
+            adli_antropoloji = st.radio(
+                "Adli antropoloji veya iskelet/vücut parçalarından biyolojik kimliklendirme konusunda deneyiminiz var mı?",
+                [
+                    "Hayır, bilgim / deneyimim yok",
+                    "Yalnızca teorik düzeyde bilgim var",
+                    "Uygulamalı / akademik deneyimim var"
+                ],
+                index=None
+            )
+
+            submit_button = st.form_submit_button("Teste Başla")
+
+        if submit_button:
+            if None in [cinsiyet, yas_araligi, egitim, meslek, deneyim, anatomi, adli_antropoloji]:
+                st.warning("Lütfen tüm zorunlu soruları eksiksiz yanıtlayınız.")
             else:
                 katilimci_id = random.randint(1000, 9999)
                 st.session_state.katilimci = {
                     "ID": katilimci_id,
                     "Cinsiyet": cinsiyet,
-                    "Yas": yas,
+                    "Yas": yas_araligi,
                     "Eğitim": egitim,
-                    "Meslek": meslek,
+                    "Meslek": f"{meslek} ({meslek_diger})" if meslek == "Diğer" and meslek_diger else meslek,
                     "Deneyim": deneyim,
-                    "Anatomi_Egitimi": anatomi_egitimi,
+                    "Anatomi_Egitimi": anatomi,
                     "Adli_Antropoloji": adli_antropoloji
                 }
                 random.shuffle(gorseller)
@@ -193,7 +198,7 @@ else:
                 st.error(f"Görsel bulunamadı: {aktif_gorsel_adi}")
 
             st.markdown("---")
-            tahmin = st.radio("Bu el görseline dayanarak tahmininiz nedir?", ["Kadın", "Erkek"], key=f"tahmin_{index}")
+            tahmin = st.radio("Bu el görseline dayanarak tahmininiz nedir?", ["Kadın", "Erkek"], index=None, key=f"tahmin_{index}")
             eminlik = st.select_slider(
                 "Tahmininizden ne kadar eminsiniz?",
                 options=["1 — Hiç emin değilim", "2 — Biraz eminim", "3 — Orta düzeyde eminim", "4 — Büyük ölçüde eminim", "5 — Tamamen eminim"],
@@ -201,26 +206,29 @@ else:
             )
 
             if st.button("Sonraki Görsel"):
-                gecen_sure = time.time() - st.session_state.gorsel_baslangic_zamani
-                
-                st.session_state.sonuclar.append({
-                    "Katilimci_ID": st.session_state.katilimci["ID"],
-                    "Cinsiyet": st.session_state.katilimci["Cinsiyet"],
-                    "Yas": st.session_state.katilimci["Yas"],
-                    "Egitim": st.session_state.katilimci["Egitim"],
-                    "Meslek": st.session_state.katilimci["Meslek"],
-                    "Deneyim": st.session_state.katilimci["Deneyim"],
-                    "Anatomi_Egitimi": st.session_state.katilimci["Anatomi_Egitimi"],
-                    "Adli_Antropoloji": st.session_state.katilimci["Adli_Antropoloji"],
-                    "Dosya_Adi": aktif_gorsel_adi,
-                    "Tahmin": tahmin,
-                    "Eminlik_Derecesi": eminlik,
-                    "Tepki_Suresi_Saniye": round(gecen_sure, 3)
-                })
+                if tahmin is None:
+                    st.warning("Lütfen ilerlemeden önce bir tahmin seçiniz.")
+                else:
+                    gecen_sure = time.time() - st.session_state.gorsel_baslangic_zamani
+                    
+                    st.session_state.sonuclar.append({
+                        "Katilimci_ID": st.session_state.katilimci["ID"],
+                        "Cinsiyet": st.session_state.katilimci["Cinsiyet"],
+                        "Yas": st.session_state.katilimci["Yas"],
+                        "Egitim": st.session_state.katilimci["Egitim"],
+                        "Meslek": st.session_state.katilimci["Meslek"],
+                        "Deneyim": st.session_state.katilimci["Deneyim"],
+                        "Anatomi_Egitimi": st.session_state.katilimci["Anatomi_Egitimi"],
+                        "Adli_Antropoloji": st.session_state.katilimci["Adli_Antropoloji"],
+                        "Dosya_Adi": aktif_gorsel_adi,
+                        "Tahmin": tahmin,
+                        "Eminlik_Derecesi": eminlik,
+                        "Tepki_Suresi_Saniye": round(gecen_sure, 3)
+                    })
 
-                st.session_state.gorsel_index += 1
-                st.session_state.gorsel_baslangic_zamani = time.time()
-                st.rerun()
+                    st.session_state.gorsel_index += 1
+                    st.session_state.gorsel_baslangic_zamani = time.time()
+                    st.rerun()
         else:
             st.session_state.adim = "tamamlandi"
             st.rerun()
