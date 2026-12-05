@@ -41,17 +41,17 @@ if yonetici_modu:
     if yonetici_sifresi == "NS2027":
         st.success("Giriş başarılı! Toplanan veriler aşağıdadır:")
         
-        dosya_adi = "tum_veriler.csv"
+        dosya_adi = "tum_veriler_yan_yana.csv"
         if os.path.exists(dosya_adi):
             tum_df = pd.read_csv(dosya_adi)
-            st.write(f"Toplam Toplanan Veri Satırı: {len(tum_df)}")
+            st.write(f"Toplam Katılımcı Satırı: {len(tum_df)}")
             st.dataframe(tum_df)
             
             csv_verisi = tum_df.to_csv(index=False).encode('utf-8')
             st.download_button(
-                label="📥 Tüm Verileri Jamovi İçin İndir (Ana CSV)",
+                label="📥 Tüm Verileri Jamovi İçin İndir (Yan Yana CSV)",
                 data=csv_verisi,
-                file_name="tum_katilimcilar_jamovi_analiz.csv",
+                file_name="tum_katilimcilar_yan_yana_jamovi.csv",
                 mime="text/csv",
             )
         else:
@@ -69,8 +69,8 @@ else:
         st.session_state.katilimci = {}
     if "gorsel_index" not in st.session_state:
         st.session_state.gorsel_index = 0
-    if "sonuclar" not in st.session_state:
-        st.session_state.sonuclar = []
+    if "cevaplar" not in st.session_state:
+        st.session_state.cevaplar = {}
     if "gorsel_baslangic_zamani" not in st.session_state:
         st.session_state.gorsel_baslangic_zamani = 0
 
@@ -172,10 +172,12 @@ else:
                     "Anatomi_Egitimi": anatomi,
                     "Adli_Antropoloji": adli_antropoloji
                 }
-                random.shuffle(gorseller)
-                st.session_state.gorseller = gorseller
+                # Her katılımcı için görselleri rastgele sıralıyoruz ve bu sırayı saklıyoruz
+                secilen_gorseller = gorseller.copy()
+                random.shuffle(secilen_gorseller)
+                st.session_state.gorseller = secilen_gorseller
                 st.session_state.gorsel_index = 0
-                st.session_state.sonuclar = []
+                st.session_state.cevaplar = {}
                 st.session_state.adim = "test"
                 st.session_state.gorsel_baslangic_zamani = time.time()
                 st.rerun()
@@ -200,7 +202,6 @@ else:
             st.markdown("---")
             tahmin = st.radio("Bu el görseline dayanarak tahmininiz nedir?", ["Kadın", "Erkek"], index=None, key=f"tahmin_{index}")
             
-            # Eminlik derecesi radyo butonuna dönüştürüldü
             eminlik = st.radio(
                 "Tahmininizden ne kadar eminsiniz?",
                 options=["1 — Hiç emin değilim", "2 — Biraz eminim", "3 — Orta düzeyde eminim", "4 — Büyük ölçüde eminim", "5 — Tamamen eminim"],
@@ -214,20 +215,11 @@ else:
                 else:
                     gecen_sure = time.time() - st.session_state.gorsel_baslangic_zamani
                     
-                    st.session_state.sonuclar.append({
-                        "Katilimci_ID": st.session_state.katilimci["ID"],
-                        "Cinsiyet": st.session_state.katilimci["Cinsiyet"],
-                        "Yas": st.session_state.katilimci["Yas"],
-                        "Eğitim": st.session_state.katilimci["Eğitim"],
-                        "Meslek": st.session_state.katilimci["Meslek"],
-                        "Deneyim": st.session_state.katilimci["Deneyim"],
-                        "Anatomi_Egitimi": st.session_state.katilimci["Anatomi_Egitimi"],
-                        "Adli_Antropoloji": st.session_state.katilimci["Adli_Antropoloji"],
-                        "Dosya_Adi": aktif_gorsel_adi,
-                        "Tahmin": tahmin,
-                        "Eminlik_Derecesi": eminlik,
-                        "Tepki_Suresi_Saniye": round(gecen_sure, 3)
-                    })
+                    # Cevapları geçici olarak hafızada (sözlükte) tutuyoruz
+                    st.session_state.cevaplar[f"Gorsel_{index+1}_Dosya"] = aktif_gorsel_adi
+                    st.session_state.cevaplar[f"Gorsel_{index+1}_Tahmin"] = tahmin
+                    st.session_state.cevaplar[f"Gorsel_{index+1}_Eminlik"] = eminlik
+                    st.session_state.cevaplar[f"Gorsel_{index+1}_Sure_Saniye"] = round(gecen_sure, 3)
 
                     st.session_state.gorsel_index += 1
                     st.session_state.gorsel_baslangic_zamani = time.time()
@@ -237,16 +229,33 @@ else:
             st.rerun()
 
     # ------------------------------------------
-    # ADIM D: TEST TAMAMLANDI
+    # ADIM D: TEST TAMAMLANDI VE TEK SATIR KAYIT
     # ------------------------------------------
     elif st.session_state.adim == "tamamlandi":
         st.balloons()
         st.title("Deney Tamamlandı 🎉")
         st.success("Katılımınız için çok teşekkür ederiz! Tüm verileriniz güvenle kaydedilmiştir.")
 
-        if st.session_state.sonuclar:
-            df_sonuclar = pd.DataFrame(st.session_state.sonuclar)
-            dosya_adi = "tum_veriler.csv"
-            dosya_varmi = os.path.exists(dosya_adi)
-            df_sonuclar.to_csv(dosya_adi, mode='a', index=False, header=not dosya_varmi, encoding='utf-8')
-            st.session_state.sonuclar = []
+        # Katılımcı bilgilerini ve tüm görsel cevaplarını tek bir sözlükte (tek satırda) birleştiriyoruz
+        tek_satir_veri = {
+            "Katilimci_ID": st.session_state.katilimci["ID"],
+            "Cinsiyet": st.session_state.katilimci["Cinsiyet"],
+            "Yas": st.session_state.katilimci["Yas"],
+            "Eğitim": st.session_state.katilimci["Eğitim"],
+            "Meslek": st.session_state.katilimci["Meslek"],
+            "Deneyim": st.session_state.katilimci["Deneyim"],
+            "Anatomi_Egitimi": st.session_state.katilimci["Anatomi_Egitimi"],
+            "Adli_Antropoloji": st.session_state.katilimci["Adli_Antropoloji"]
+        }
+        
+        # Tüm görsel cevaplarını yan yana ekliyoruz
+        tek_satir_veri.update(st.session_state.cevaplar)
+
+        # CSV dosyasına tek satır olarak ekleme (Eğer dosya yoksa başlıklarla birlikte oluşturulur)
+        dosya_adi = "tum_veriler_yan_yana.csv"
+        df_tek = pd.DataFrame([tek_satir_veri])
+        dosya_varmi = os.path.exists(dosya_adi)
+        df_tek.to_csv(dosya_adi, mode='a', index=False, header=not dosya_varmi, encoding='utf-8')
+        
+        # Tekrar çalışmalarda mükerrer kayıt olmaması için sonuçları sıfırlıyoruz
+        st.session_state.cevaplar = {}
