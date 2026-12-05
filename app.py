@@ -102,20 +102,58 @@ else:
         st.markdown("### Katılımcı ve Demografik Bilgiler Formu")
         st.write("Lütfen aşağıdaki bilgileri eksiksiz doldurunuz.")
 
-        with st.form("demografik_form"):
-            cinsiyet = st.selectbox("Cinsiyetiniz nedir?", ["Seçiniz...", "Kadın", "Erkek", "Belirtmek istemiyorum"])
-            yas = st.selectbox("Yaş aralığınız nedir?", ["Seçiniz...", "18-20", "21-25", "26-30", "31-40", "41+"])
-            egitim = st.selectbox("Eğitim düzeyiniz nedir?", ["Seçiniz...", "Lise", "Lisans", "Yüksek Lisans", "Doktora"])
-            meslek = st.text_input("Mesleğiniz / Bölümünüz nedir?")
-            deneyim = st.selectbox("Antropoloji / İnsan Bilimleri alanında deneyiminiz var mı?", 
-                                    ["Seçiniz...", "Hayır, bilgim / deneyimim yok", "Temel düzeyde ilgim var", "Akademik / Profesyonel düzeyde eğitim aldım"])
-            anatomi_egitimi = st.radio("Daha önce insan osteolojisi veya anatomi eğitimi aldınız mı?", ["Evet", "Hayır"])
-            adli_antropoloji = st.radio("Adli antropoloji alanına aşina mısınız?", ["Evet", "Hayır"])
-
-            submit_button = st.form_submit_button("Teste Başla")
-
-        if submit_button:
-            if cinsiyet == "Seçiniz..." or yas == "Seçiniz..." or egitim == "Seçiniz..." or deneyim == "Seçiniz..." or not meslek.strip():
+       with st.form(key="detayli_demografi_formu"):
+              cinsiyet = st.radio("Cinsiyetiniz nedir?", ["Kadın", "Erkek"], index=None)
+        
+        yas_araligi = st.radio(
+            "Yaş aralığınız nedir?",
+            ["18-20", "21-25", "26-30", "31-35", "36-40", "41-45", "46-50", "51-55", "56-60", "61-70", "71+"],
+            index=None
+        )
+        
+        egitim = st.radio(
+            "Eğitim Düzeyi:",
+            ["Lise", "Lisans", "Yüksek Lisans", "Doktora / Uzmanlık"],
+            index=None
+        )
+        
+        meslek = st.radio(
+            "Mesleğiniz:",
+            [
+                "Öğrenci", "Memur / Kamu Çalışanı", "Sağlık Çalışanı / Sağlık Personeli",
+                "Eğitimci / Akademisyen / Öğretmen", "Kolluk Kuvveti / Güvenlik Personeli",
+                "Güzellik Uzmanı / Sektör Çalışanı", "Serbest Meslek / Esnaf",
+                "Ev Hanımı", "Çalışmıyor / İş Ararıyor", "Diğer"
+            ],
+            index=None
+        )
+        meslek_diger = st.text_input("Eğer mesleğiniz 'Diğer' ise belirtiniz (İsteğe bağlı):")
+        
+        deneyim = st.radio(
+            "Mesleğinizdeki çalışma / deneyim süreniz nedir?",
+            ["Çalışmıyor / Öğrenci", "1 yıldan az", "1-5 yıl", "6-10 yıl", "11-15 yıl", "16 yıl ve üzeri"],
+            index=None
+        )
+        
+        anatomi = st.radio(
+            "Daha önce herhangi bir düzeyde anatomi eğitimi aldınız mı?",
+            [
+                "Hayır, anatomi eğitimi almadım",
+                "Evet, lisans düzeyinde anatomi dersi aldım",
+                "Evet, lisansüstü veya ileri düzeyde anatomi eğitimi aldım"
+            ],
+            index=None
+        )
+        
+        adli_antropoloji = st.radio(
+            "Adli antropoloji veya iskelet/vücut parçalarından biyolojik kimliklendirme konusunda deneyiminiz var mı?",
+            [
+                "Hayır, bilgim / deneyimim yok",
+                "Yalnızca teorik düzeyde bilgim var",
+                "Uygulamalı / akademik deneyimim var"
+            ],
+            index=None
+        )
                 st.warning("Lütfen zorunlu alanları eksiksiz seçiniz ve meslek/bölüm kısmını doldurunuz.")
             else:
                 katilimci_id = random.randint(1000, 9999)
